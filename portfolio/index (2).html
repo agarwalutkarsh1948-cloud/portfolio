@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divyanshi Mishra | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:        #2C1229;
+    --plum-deep:   #1C0A1A;
+    --orchid:      #A6489B;
+    --orchid-soft: #C77DBE;
+    --gold:        #D9A441;
+    --blush:       #FBF1F6;
+    --blush-2:     #F3E1EE;
+    --cream:       #FFFDFB;
+    --ink:         #2B1730;
+    --ink-soft:    #6E5A6C;
+
+    --display: 'Fraunces', serif;
+    --body: 'Manrope', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--cream);
+    overflow-x:hidden;
+  }
+
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px 6vw;
+    background: rgba(255,253,251,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(43,23,48,0.08);
+  }
+  .logo{
+    font-family: var(--display);
+    font-weight:700; font-style:italic;
+    font-size: 1.5rem;
+    color: var(--plum);
+    letter-spacing: -0.01em;
+  }
+  .logo span{ color: var(--orchid); }
+  nav ul{ display:flex; gap:2.5rem; }
+  nav a{
+    font-size:0.92rem; font-weight:600; color: var(--ink-soft);
+    position:relative; padding-bottom:4px;
+    transition: color .25s ease;
+  }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:0;
+    width:0; height:2px; background: var(--orchid);
+    transition: width .3s ease;
+  }
+  nav a:hover{ color: var(--plum); }
+  nav a:hover::after{ width:100%; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items:center;
+    min-height: 92vh;
+    padding: 4vw 6vw;
+    background:
+      radial-gradient(1200px 600px at 85% 15%, rgba(166,72,155,0.14), transparent 60%),
+      linear-gradient(180deg, var(--blush) 0%, var(--blush-2) 100%);
+    overflow:hidden;
+  }
+  .hero-copy{ position:relative; z-index:3; }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orchid);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:1px; background: var(--orchid);
+  }
+  .hero h1{
+    font-family: var(--display);
+    font-weight:600;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 1.04;
+    color: var(--plum);
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em{
+    font-style: italic;
+    font-weight:500;
+    color: var(--orchid);
+    display:block;
+  }
+  .hero .role{
+    margin-top: 22px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .hero .role span{ color: var(--orchid); }
+  .hero p.bio{
+    margin-top: 18px;
+    max-width: 480px;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+  .hero-cta{
+    margin-top: 36px;
+    display:flex; align-items:center; gap: 22px;
+  }
+  .btn-primary{
+    background: var(--plum);
+    color: var(--cream);
+    padding: 15px 30px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display:inline-flex; align-items:center; gap:10px;
+    transition: transform .25s ease, background .25s ease;
+  }
+  .btn-primary:hover{ background: var(--orchid); transform: translateY(-2px); }
+  .btn-ghost{
+    font-weight:700; font-size:0.92rem; color:var(--plum);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 3px;
+  }
+
+  /* ---- Portrait side ---- */
+  .portrait-wrap{
+    position:relative; z-index:2;
+    display:flex; align-items:center; justify-content:center;
+    height: 100%;
+    min-height: 560px;
+  }
+  .orbit-ring{
+    position:absolute;
+    border: 1px dashed rgba(166,72,155,0.35);
+    border-radius:50%;
+    animation: spin 40s linear infinite;
+  }
+  .orbit-ring.r1{ width: 560px; height:560px; }
+  .orbit-ring.r2{ width: 460px; height:460px; animation-duration: 30s; animation-direction: reverse; border-color: rgba(217,164,65,0.35);}
+  @keyframes spin{ from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
+
+  .chip{
+    position:absolute;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight:700;
+    background: var(--cream);
+    color: var(--plum);
+    padding: 8px 16px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(44,18,41,0.12);
+    border: 1px solid rgba(166,72,155,0.18);
+    white-space:nowrap;
+    animation: float 6s ease-in-out infinite;
+  }
+  .chip.c1{ top: 4%; left: 46%; animation-delay: 0s; }
+  .chip.c2{ top: 30%; left: -4%; animation-delay: 1.2s; }
+  .chip.c3{ bottom: 22%; left: -8%; animation-delay: 2.1s; }
+  .chip.c4{ bottom: 2%; left: 40%; animation-delay: .6s; }
+  .chip.c5{ top: 28%; right: -6%; animation-delay: 1.8s; }
+  @keyframes float{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+
+  .portrait-frame{
+    position:relative; z-index:3;
+    width: 460px; height: 460px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 40px 70px -20px rgba(44,18,41,0.45);
+    overflow:hidden;
+  }
+  .portrait-frame::before{
+    content:'';
+    position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.14), transparent 45%),
+      linear-gradient(0deg, rgba(28,10,26,0.28) 0%, transparent 32%);
+  }
+  .portrait-frame img{
+    position:relative; z-index:1;
+    width:100%; height:100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+     transform: scale(1.035) translateX(-0.8%);
+    display:block;
+    border-radius:50%;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 8vw 6vw; }
+  .section-head{ margin-bottom: 3.5rem; max-width: 640px; }
+  .section-eyebrow{
+    font-family: var(--mono); font-size:0.75rem; letter-spacing:0.14em;
+    text-transform:uppercase; color: var(--orchid); margin-bottom:14px;
+  }
+  .section-title{
+    font-family: var(--display); font-weight:600; font-style:italic;
+    font-size: clamp(1.9rem, 3vw, 2.6rem); color: var(--plum);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills{ background: var(--cream); }
+  .skills-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
+  }
+  .skill-card{
+    background: var(--blush);
+    border: 1px solid rgba(166,72,155,0.14);
+    border-radius: 20px;
+    padding: 2.2rem 1.8rem;
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .skill-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -18px rgba(44,18,41,0.25);
+    background: var(--cream);
+  }
+  .skill-num{
+    font-family: var(--mono); font-size:0.75rem; color: var(--gold); font-weight:700;
+  }
+  .skill-card h3{
+    font-family: var(--display); font-weight:600; font-size:1.3rem;
+    color: var(--plum); margin: 14px 0 10px;
+  }
+  .skill-card p{ color: var(--ink-soft); font-size:0.92rem; line-height:1.6; }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .certs{
+    background: linear-gradient(180deg, var(--plum-deep) 0%, var(--plum) 100%);
+    color: var(--cream);
+  }
+  .certs .section-eyebrow{ color: var(--gold); }
+  .certs .section-title{ color: var(--cream); }
+
+  .cert-groups{ display:flex; flex-direction:column; gap: 3.2rem; }
+  .cert-group-label{
+    font-family: var(--mono); font-size:0.72rem; letter-spacing:0.14em;
+    text-transform:uppercase; color: var(--orchid-soft);
+    display:flex; align-items:center; gap:14px; margin-bottom: 1.4rem;
+  }
+  .cert-group-label::after{
+    content:''; flex:1; height:1px; background: rgba(255,255,255,0.14);
+  }
+  .cert-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .cert-card{
+    display:block;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    overflow:hidden;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .cert-card:hover{
+    transform: translateY(-6px);
+    border-color: rgba(217,164,65,0.5);
+    box-shadow: 0 24px 44px -18px rgba(0,0,0,0.5);
+  }
+  .cert-thumb{
+    position:relative;
+    aspect-ratio: 4/3;
+    overflow:hidden;
+    background: #0f0510;
+  }
+  .cert-thumb img{
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .5s ease;
+  }
+  .cert-card:hover .cert-thumb img{ transform: scale(1.06); }
+  .cert-thumb::after{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 55%, rgba(12,4,11,0.85) 100%);
+  }
+  .cert-view{
+    position:absolute; right:12px; bottom:12px; z-index:2;
+    display:inline-flex; align-items:center; gap:5px;
+    font-family: var(--mono); font-size:0.66rem; font-weight:700;
+    color: var(--cream); background: rgba(0,0,0,0.4);
+    padding: 6px 10px; border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .cert-view svg{ width:10px; height:10px; transition: transform .25s ease; }
+  .cert-card:hover .cert-view svg{ transform: translate(2px,-2px); }
+  .cert-body{ padding: 1.1rem 1.3rem 1.4rem; }
+  .cert-issuer{
+    font-family: var(--mono); font-size:0.68rem; letter-spacing:0.06em;
+    text-transform:uppercase; color: var(--gold);
+  }
+  .cert-card h4{
+    font-family: var(--display); font-weight:600; font-size:1.05rem;
+    color: var(--cream); margin: 6px 0 4px; line-height:1.3;
+  }
+  .cert-date{
+    font-family: var(--mono); font-size:0.72rem;
+    color: rgba(255,253,251,0.5);
+  }
+
+  @media (max-width: 980px){
+    .cert-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px){
+    .cert-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background: var(--blush);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact::before{
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(700px 400px at 50% 0%, rgba(166,72,155,0.16), transparent 70%);
+  }
+  .contact-inner{ position:relative; z-index:2; max-width:640px; margin:0 auto; }
+  .contact .section-eyebrow{ justify-content:center; }
+  .contact h2{
+    font-family: var(--display); font-weight:600; font-style:italic;
+    font-size: clamp(2rem, 4vw, 3rem); color: var(--plum); margin-bottom:18px;
+  }
+  .contact p{ color: var(--ink-soft); margin-bottom: 2.2rem; font-size:1.02rem; }
+  .contact-links{ display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; }
+  .contact-links a{
+    font-family: var(--mono); font-size:0.85rem; font-weight:700;
+    padding: 12px 24px; border-radius:999px;
+    border: 1px solid rgba(44,18,41,0.18);
+    color: var(--plum);
+    transition: all .25s ease;
+  }
+  .contact-links a:hover{ background: var(--plum); color: var(--cream); border-color: var(--plum); }
+
+  footer{
+    text-align:center; padding: 2rem; font-size:0.8rem;
+    color: var(--ink-soft); background: var(--blush); border-top:1px solid rgba(44,18,41,0.08);
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero{ grid-template-columns: 1fr; padding-top: 6vw; }
+    .portrait-wrap{ order:-1; min-height: 420px; margin-bottom: 2rem; }
+    .portrait-frame{ width:340px; height:340px; border-radius:50%;}
+    .portrait-initials{ font-size:5.5rem; }
+    .orbit-ring.r1{ width:400px; height:400px;}
+    .orbit-ring.r2{ width:330px; height:330px;}
+    .skills-grid{ grid-template-columns: 1fr 1fr; }
+    nav ul{ gap:1.2rem; }
+  }
+  @media (max-width: 620px){
+    header{ padding:18px 5vw; }
+    nav ul{ display:none; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .hero-cta{ flex-direction:column; align-items:flex-start; gap:16px; }
+    .chip{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Divyanshi<span>.</span></div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">BCA · Artificial Intelligence · Invertis University</div>
+    <h1>Hi, I'm<br><em>Divyanshi Mishra</em></h1>
+    <div class="role">Building at the intersection of <span>AI</span>, data & design</div>
+    <p class="bio">
+      I'm passionate about exploring how intelligent systems work, backed by hands-on
+      certifications in Artificial Intelligence, AI tools, cybersecurity awareness, and
+      project management. My goal is to build a career where machine intelligence meets
+      thoughtful design.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's connect &nbsp;→</a>
+      <a href="#certifications" class="btn-ghost">View certifications</a>
+    </div>
+  </div>
+
+  <div class="portrait-wrap">
+    <div class="orbit-ring r1"></div>
+    <div class="orbit-ring r2"></div>
+    <div class="chip c1">Artificial Intelligence</div>
+    <div class="chip c2">Cybersecurity</div>
+    <div class="chip c3">AI Tools</div>
+    <div class="chip c4">Project Mgmt</div>
+    <div class="chip c5">Data & Design</div>
+    <div class="portrait-frame">
+      <img src="profile.png" alt="Divyanshi Mishra">
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="section-head reveal">
+    <div class="section-eyebrow">What I work with</div>
+    <h2 class="section-title">Skills & focus areas</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-num">01</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Core coursework and self-directed projects exploring how intelligent systems are trained, reasoned about, and deployed.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">02</div>
+      <h3>AI Tools & Automation</h3>
+      <p>Hands-on with modern AI tooling to prototype ideas quickly and turn concepts into working demos.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">03</div>
+      <h3>Cybersecurity Awareness</h3>
+      <p>Foundational understanding of security best practices that keep intelligent systems safe and trustworthy.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">04</div>
+      <h3>Project Management</h3>
+      <p>Comfortable planning, scoping, and shipping projects from first idea to finished deliverable.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">05</div>
+      <h3>Data Thinking</h3>
+      <p>Approaching problems by asking what the data actually shows, not just what a model outputs.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">06</div>
+      <h3>Design Sensibility</h3>
+      <p>A growing eye for how technical work should look and feel when it reaches real people.</p>
+    </div>
+  </div>
+</section>
+
+<section class="certs" id="certifications">
+  <div class="section-head reveal">
+    <div class="section-eyebrow">Verified learning</div>
+    <h2 class="section-title">Certifications</h2>
+  </div>
+
+  <div class="cert-groups">
+
+    <div>
+      <div class="cert-group-label reveal">Foundational courses</div>
+      <div class="cert-grid">
+
+        <a class="cert-card reveal" href="certs/13_Campaign_Manager_360_Certification.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/13_Campaign_Manager_360_Certification.jpeg" alt="Campaign Manager 360 Certification certificate — Campaign Manager 360">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Campaign Manager 360</div>
+            <h4>Campaign Manager 360 Certification</h4>
+            <div class="cert-date">8 Aug 2026</div>
+          </div>
+        </a>
+        <a class="cert-card reveal" href="certs/01_Simplilearn_SkillUp_Introduction_to_AI.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/01_Simplilearn_SkillUp_Introduction_to_AI.jpeg" alt="Introduction to Artificial Intelligence certificate — Simplilearn SkillUp">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Simplilearn SkillUp</div>
+            <h4>Introduction to Artificial Intelligence</h4>
+            <div class="cert-date">29 Jan 2026</div>
+          </div>
+        </a>
+
+        <a class="cert-card reveal" href="certs/02_INDIAai_Meta_Nasscom_LLM_for_Young_Developers.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/02_INDIAai_Meta_Nasscom_LLM_for_Young_Developers.jpeg" alt="LLM For Young Developers Foundational Course certificate — INDIAai and Meta">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">INDIAai × Meta / Nasscom FutureSkills Prime</div>
+            <h4>LLM for Young Developers — Foundational Course</h4>
+            <div class="cert-date">11 Feb 2026</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="cert-group-label reveal">Workshops & participation</div>
+      <div class="cert-grid">
+        <a class="cert-card reveal" href="certs/04_Invertis_Technova_GridLock_Participation.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/04_Invertis_Technova_GridLock_Participation.jpeg" alt="Grid Lock event certificate of appreciation — Invertis University Technova 2026">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Invertis University · Technova 2026</div>
+            <h4>"Grid Lock" — Certificate of Appreciation</h4>
+            <div class="cert-date">15 Mar 2026</div>
+          </div>
+        </a>
+
+        <a class="cert-card reveal" href="certs/10_Unstop_CSS_with_AI.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/10_Unstop_CSS_with_AI.jpeg" alt="CSS with AI certificate — Unstop">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Unstop</div>
+            <h4>CSS with AI</h4>
+            <div class="cert-date">2026</div>
+          </div>
+        </a>
+
+        <a class="cert-card reveal" href="certs/08_HP_LIFE_Professional_Networking_for_Career_Growth.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/08_HP_LIFE_Professional_Networking_for_Career_Growth.jpeg" alt="Professional Networking for Career Growth certificate — HP LIFE">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">HP LIFE / HP Foundation</div>
+            <h4>Professional Networking for Career Growth</h4>
+            <div class="cert-date">6 May 2026</div>
+          </div>
+        </a>
+
+        <a class="cert-card reveal" href="certs/06_be10x_AI_Tools_ChatGPT_Workshop.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/06_be10x_AI_Tools_ChatGPT_Workshop.jpeg" alt="AI Tools Workshop certificate — be10x">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">be10x</div>
+            <h4>AI Tools & ChatGPT Workshop</h4>
+            <div class="cert-date">31 May 2026</div>
+          </div>
+        </a>
+
+        <a class="cert-card reveal" href="certs/05_TCS_iON_AI_for_All_Cybersecurity_Awareness.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/05_TCS_iON_AI_for_All_Cybersecurity_Awareness.jpeg" alt="AI and Cybersecurity Awareness certificate — TCS iON, AI for All">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">TCS iON · "AI for All" (Guinness World Records)</div>
+            <h4>AI and Cybersecurity Awareness</h4>
+            <div class="cert-date">5 Jun 2026</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="cert-group-label reveal">Internships</div>
+      <div class="cert-grid">
+        <a class="cert-card reveal" href="certs/07_CodeAlpha_Python_Programming_Internship.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/07_CodeAlpha_Python_Programming_Internship.jpeg" alt="Python Programming Internship certificate — CodeAlpha">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">CodeAlpha</div>
+            <h4>Python Programming — Virtual Internship</h4>
+            <div class="cert-date">Jun – Jul 2026</div>
+          </div>
+        </a>
+
+        <a class="cert-card reveal" href="certs/09_Codec_Technologies_AI_Internship.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/09_Codec_Technologies_AI_Internship.jpeg" alt="Artificial Intelligence Intern certificate — Codec Technologies">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Codec Technologies · National Internship Portal</div>
+            <h4>Artificial Intelligence Intern</h4>
+            <div class="cert-date">14 Jun – 14 Jul 2026</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="cert-group-label reveal">Job simulations</div>
+      <div class="cert-grid">
+        <a class="cert-card reveal" href="certs/11_Forage_Siemens_Commercial_Project_Manager_Job_Simulation.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/11_Forage_Siemens_Commercial_Project_Manager_Job_Simulation.jpeg" alt="Commercial Project Manager Job Simulation certificate — Siemens on Forage">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Siemens · Forage</div>
+            <h4>Commercial Project Manager Job Simulation</h4>
+            <div class="cert-date">12 Jul 2026</div>
+          </div>
+        </a>
+
+        <a class="cert-card reveal" href="certs/12_Forage_Bank_of_America_Private_Bank_Job_Simulation.jpeg" target="_blank" rel="noopener noreferrer">
+          <div class="cert-thumb">
+            <img src="certs/12_Forage_Bank_of_America_Private_Bank_Job_Simulation.jpeg" alt="The Private Bank Job Simulation certificate — Bank of America on Forage">
+            <span class="cert-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Bank of America · Forage</div>
+            <h4>The Private Bank Job Simulation</h4>
+            <div class="cert-date">13 Jul 2026</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-eyebrow">Get in touch</div>
+    <h2>Let's build something intelligent together</h2>
+    <p>Open to internships, collaborations, and conversations about AI, data, and design.</p>
+    <div class="contact-links">
+      <a href="mailto:hello@divyanshimishra.dev">Email</a>
+      <a href="https://www.linkedin.com/in/divyanshi-mishra-739311397/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/divyanshi726-crypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="Divyanshi_Mishra_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Divyanshi Mishra — Designed with intention.</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
